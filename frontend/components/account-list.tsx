@@ -1,7 +1,9 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
+import { motion } from "framer-motion"
 import { AccountCard } from "@/components/account-card"
+import { AtriHeroBanner } from "@/components/atri-hero-banner"
 import { AccountDetail } from "@/components/account-detail"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -159,6 +161,8 @@ export function AccountList() {
 
     return (
         <div className="space-y-5">
+            <AtriHeroBanner runningCount={runningCount} totalCount={accounts.length} />
+
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
@@ -213,19 +217,34 @@ export function AccountList() {
                 </div>
             ) : accounts.length > 0 ? (
                 <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(320px,1fr))]">
-                    {accounts.map((account) => (
-                        <AccountCard
+                    {accounts.map((account, index) => (
+                        <motion.div
                             key={account.uid}
-                            account={account}
-                            onClick={() => setSelectedAccount(account)}
-                            onEdit={() => setEditingAccount(account)}
-                            onDelete={() => handleDeleteAccount(account.uid)}
-                        />
+                            initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{
+                                duration: 0.36,
+                                delay: Math.min(index * 0.05, 0.25),
+                                ease: [0.22, 1, 0.36, 1],
+                            }}
+                        >
+                            <AccountCard
+                                account={account}
+                                onClick={() => setSelectedAccount(account)}
+                                onEdit={() => setEditingAccount(account)}
+                                onDelete={() => handleDeleteAccount(account.uid)}
+                            />
+                        </motion.div>
                     ))}
                 </div>
             ) : (
-                <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/50 px-6 py-16 text-center">
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="glass-panel flex flex-col items-center justify-center px-6 py-16 text-center"
+                >
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/14 text-primary shadow-sm">
                         <Users className="h-7 w-7" />
                     </div>
                     <h3 className="text-base font-semibold text-foreground">还没有账号</h3>
@@ -236,7 +255,7 @@ export function AccountList() {
                         <Plus className="h-4 w-4" />
                         添加账号
                     </Button>
-                </div>
+                </motion.div>
             )}
 
             <AddAccountDialog

@@ -3,80 +3,170 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ==========================================================================
+   Yatori Glassmorphism Design System
+   Presets: ocean (default 碧海晴空), aurora (晨雾极光), sunset (海边晚霞)
+   ========================================================================== */
+
 :root {
-  --background: oklch(0.972 0.004 265);
-  --foreground: oklch(0.19 0.012 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.012 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.012 265);
-  --primary: oklch(0.52 0.19 275);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.008 265);
-  --secondary-foreground: oklch(0.26 0.012 265);
-  --muted: oklch(0.952 0.006 265);
-  --muted-foreground: oklch(0.52 0.014 265);
-  --accent: oklch(0.94 0.02 275);
-  --accent-foreground: oklch(0.32 0.08 275);
-  --destructive: oklch(0.58 0.2 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.905 0.008 265);
-  --input: oklch(0.895 0.008 265);
-  --ring: oklch(0.52 0.19 275);
-  --chart-1: oklch(0.55 0.15 170);
-  --chart-2: oklch(0.45 0.19 264);
-  --chart-3: oklch(0.65 0.18 290);
-  --chart-4: oklch(0.75 0.12 140);
-  --chart-5: oklch(0.6 0.2 50);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.995 0.002 265);
-  --sidebar-foreground: oklch(0.24 0.012 265);
-  --sidebar-primary: oklch(0.52 0.19 275);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.955 0.012 275);
-  --sidebar-accent-foreground: oklch(0.34 0.08 275);
-  --sidebar-border: oklch(0.912 0.008 265);
-  --sidebar-ring: oklch(0.52 0.19 275);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Light Theme — Ocean Glass (Default) */
+  --background: #dff0fc;
+  --foreground: #0b2239;
+  --card: rgba(255, 255, 255, 0.64);
+  --card-foreground: #0b2239;
+  --popover: rgba(255, 255, 255, 0.86);
+  --popover-foreground: #0b2239;
+  --primary: #0f8fd4;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.56);
+  --secondary-foreground: #1e3a57;
+  --muted: rgba(219, 238, 252, 0.62);
+  --muted-foreground: #4c6b88;
+  --accent: rgba(15, 143, 212, 0.14);
+  --accent-foreground: #0b5d8c;
+  --destructive: #e64c5f;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.72);
+  --input: rgba(14, 116, 174, 0.22);
+  --ring: #0f8fd4;
+  --chart-1: #0ea97e;
+  --chart-2: #0f8fd4;
+  --chart-3: #8b5cf6;
+  --chart-4: #f59e0b;
+  --chart-5: #e64c5f;
+  --radius: 0.9rem;
+
+  --sidebar: rgba(255, 255, 255, 0.60);
+  --sidebar-foreground: #0f2942;
+  --sidebar-primary: #0f8fd4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.84);
+  --sidebar-accent-foreground: #0c74b0;
+  --sidebar-border: rgba(255, 255, 255, 0.72);
+  --sidebar-ring: #0f8fd4;
+
+  /* Glassmorphism tokens */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.26);
+  --glass-shadow: 0 14px 36px -10px rgba(12, 65, 108, 0.14), 0 2px 8px -2px rgba(12, 65, 108, 0.05);
+  --glass-shadow-hover: 0 22px 46px -12px rgba(12, 65, 108, 0.20), 0 4px 12px -2px rgba(15, 143, 212, 0.12);
+
+  /* Backdrop orbs & scrim (Ocean preset) */
+  --glass-scrim: linear-gradient(135deg, rgba(232, 246, 255, 0.64) 0%, rgba(214, 239, 253, 0.44) 50%, rgba(247, 241, 236, 0.54) 100%);
+  --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.48) 0%, rgba(56, 189, 248, 0) 68%);
+  --orb-2: radial-gradient(circle, rgba(31, 166, 201, 0.36) 0%, rgba(31, 166, 201, 0) 68%);
+  --orb-3: radial-gradient(circle, rgba(235, 198, 160, 0.36) 0%, rgba(235, 198, 160, 0) 68%);
+  --orb-4: radial-gradient(circle, rgba(230, 76, 95, 0.20) 0%, rgba(230, 76, 95, 0) 68%);
+}
+
+[data-glass-preset="aurora"] {
+  --background: #eaf1fb;
+  --primary: #4f6ef7;
+  --ring: #4f6ef7;
+  --sidebar-primary: #4f6ef7;
+  --sidebar-accent-foreground: #435ce6;
+  --accent: rgba(79, 110, 247, 0.14);
+  --accent-foreground: #374fd6;
+  --orb-1: radial-gradient(circle, rgba(96, 165, 250, 0.48) 0%, rgba(96, 165, 250, 0) 68%);
+  --orb-2: radial-gradient(circle, rgba(167, 139, 250, 0.44) 0%, rgba(167, 139, 250, 0) 68%);
+  --orb-3: radial-gradient(circle, rgba(45, 212, 191, 0.34) 0%, rgba(45, 212, 191, 0) 68%);
+  --orb-4: radial-gradient(circle, rgba(244, 114, 182, 0.28) 0%, rgba(244, 114, 182, 0) 68%);
+}
+
+[data-glass-preset="sunset"] {
+  --background: #fdf0ea;
+  --primary: #ea580c;
+  --ring: #ea580c;
+  --sidebar-primary: #ea580c;
+  --sidebar-accent-foreground: #c2410c;
+  --accent: rgba(234, 88, 12, 0.14);
+  --accent-foreground: #b83d0b;
+  --orb-1: radial-gradient(circle, rgba(251, 146, 60, 0.44) 0%, rgba(251, 146, 60, 0) 68%);
+  --orb-2: radial-gradient(circle, rgba(244, 114, 182, 0.40) 0%, rgba(244, 114, 182, 0) 68%);
+  --orb-3: radial-gradient(circle, rgba(167, 139, 250, 0.34) 0%, rgba(167, 139, 250, 0) 68%);
+  --orb-4: radial-gradient(circle, rgba(253, 224, 71, 0.26) 0%, rgba(253, 224, 71, 0) 68%);
 }
 
 .dark {
-  --background: oklch(0.17 0.012 265);
-  --foreground: oklch(0.95 0.005 265);
-  --card: oklch(0.21 0.014 265);
-  --card-foreground: oklch(0.95 0.005 265);
-  --popover: oklch(0.21 0.014 265);
-  --popover-foreground: oklch(0.95 0.005 265);
-  --primary: oklch(0.68 0.17 275);
-  --primary-foreground: oklch(0.16 0.02 265);
-  --secondary: oklch(0.26 0.016 265);
-  --secondary-foreground: oklch(0.95 0.005 265);
-  --muted: oklch(0.25 0.014 265);
-  --muted-foreground: oklch(0.68 0.012 265);
-  --accent: oklch(0.32 0.05 275);
-  --accent-foreground: oklch(0.95 0.01 275);
-  --destructive: oklch(0.6 0.19 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.3 0.014 265);
-  --input: oklch(0.3 0.014 265);
-  --ring: oklch(0.68 0.17 275);
-  --chart-1: oklch(0.65 0.16 170);
-  --chart-2: oklch(0.68 0.17 275);
-  --chart-3: oklch(0.7 0.16 300);
-  --chart-4: oklch(0.75 0.13 140);
-  --chart-5: oklch(0.72 0.18 50);
-  --sidebar: oklch(0.2 0.014 265);
-  --sidebar-foreground: oklch(0.95 0.005 265);
-  --sidebar-primary: oklch(0.68 0.17 275);
-  --sidebar-primary-foreground: oklch(0.16 0.02 265);
-  --sidebar-accent: oklch(0.28 0.02 275);
-  --sidebar-accent-foreground: oklch(0.95 0.01 275);
-  --sidebar-border: oklch(0.3 0.014 265);
-  --sidebar-ring: oklch(0.68 0.17 275);
+  --background: #061326;
+  --foreground: #eef7ff;
+  --card: rgba(11, 29, 52, 0.58);
+  --card-foreground: #eef7ff;
+  --popover: rgba(12, 31, 56, 0.88);
+  --popover-foreground: #eef7ff;
+  --primary: #38bdf8;
+  --primary-foreground: #05182b;
+  --secondary: rgba(148, 210, 255, 0.10);
+  --secondary-foreground: #d7ebfc;
+  --muted: rgba(148, 210, 255, 0.08);
+  --muted-foreground: #8fb2d1;
+  --accent: rgba(56, 189, 248, 0.16);
+  --accent-foreground: #bae6fd;
+  --destructive: #f05a6d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(147, 214, 255, 0.16);
+  --input: rgba(147, 214, 255, 0.18);
+  --ring: #38bdf8;
+  --chart-1: #34d399;
+  --chart-2: #38bdf8;
+  --chart-3: #c084fc;
+  --chart-4: #fbbf24;
+  --chart-5: #fb7185;
+
+  --sidebar: rgba(9, 24, 45, 0.62);
+  --sidebar-foreground: #e5f3ff;
+  --sidebar-primary: #38bdf8;
+  --sidebar-primary-foreground: #05182b;
+  --sidebar-accent: rgba(56, 189, 248, 0.16);
+  --sidebar-accent-foreground: #7dd3fc;
+  --sidebar-border: rgba(147, 214, 255, 0.14);
+  --sidebar-ring: #38bdf8;
+
+  --glass-bg: rgba(11, 29, 52, 0.58);
+  --glass-bg-strong: rgba(13, 34, 62, 0.80);
+  --glass-border: rgba(147, 214, 255, 0.16);
+  --glass-highlight: inset 0 1px 0 rgba(186, 230, 253, 0.18), inset 0 -1px 0 rgba(186, 230, 253, 0.04);
+  --glass-shadow: 0 20px 46px -10px rgba(0, 7, 18, 0.58), 0 2px 10px -2px rgba(0, 7, 18, 0.32);
+  --glass-shadow-hover: 0 26px 56px -10px rgba(0, 7, 18, 0.68), 0 6px 18px -2px rgba(56, 189, 248, 0.22);
+
+  --glass-scrim: linear-gradient(135deg, rgba(5, 18, 36, 0.74) 0%, rgba(8, 25, 48, 0.56) 50%, rgba(6, 17, 34, 0.72) 100%);
+  --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(56, 189, 248, 0) 68%);
+  --orb-2: radial-gradient(circle, rgba(14, 165, 233, 0.28) 0%, rgba(14, 165, 233, 0) 68%);
+  --orb-3: radial-gradient(circle, rgba(230, 76, 95, 0.20) 0%, rgba(230, 76, 95, 0) 68%);
+  --orb-4: radial-gradient(circle, rgba(229, 195, 156, 0.15) 0%, rgba(229, 195, 156, 0) 68%);
+}
+
+.dark[data-glass-preset="aurora"] {
+  --background: #080d1c;
+  --primary: #818cf8;
+  --ring: #818cf8;
+  --sidebar-primary: #818cf8;
+  --sidebar-accent-foreground: #c7d2fe;
+  --orb-1: radial-gradient(circle, rgba(79, 110, 247, 0.36) 0%, rgba(79, 110, 247, 0) 68%);
+  --orb-2: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(139, 92, 246, 0) 68%);
+  --orb-3: radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, rgba(20, 184, 166, 0) 68%);
+  --orb-4: radial-gradient(circle, rgba(236, 72, 153, 0.20) 0%, rgba(236, 72, 153, 0) 68%);
+}
+
+.dark[data-glass-preset="sunset"] {
+  --background: #170d16;
+  --primary: #fb923c;
+  --ring: #fb923c;
+  --sidebar-primary: #fb923c;
+  --sidebar-accent-foreground: #fed7aa;
+  --orb-1: radial-gradient(circle, rgba(249, 115, 22, 0.30) 0%, rgba(249, 115, 22, 0) 68%);
+  --orb-2: radial-gradient(circle, rgba(236, 72, 153, 0.28) 0%, rgba(236, 72, 153, 0) 68%);
+  --orb-3: radial-gradient(circle, rgba(139, 92, 246, 0.26) 0%, rgba(139, 92, 246, 0) 68%);
+  --orb-4: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0) 68%);
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -124,10 +214,256 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
   }
   ::selection {
-    background: color-mix(in oklab, var(--primary) 22%, transparent);
+    background: color-mix(in srgb, var(--primary) 24%, transparent);
   }
+}
+
+/* ==========================================================================
+   Ambient Glass Backdrop (GPU-accelerated smooth aurora + optional wallpaper)
+   ========================================================================== */
+.glass-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--background);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-backdrop-photo {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center 28%;
+  transform: scale(1.04);
+  will-change: transform, opacity;
+  animation: yatori-bg-breath 32s ease-in-out infinite alternate;
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), filter 0.35s ease;
+}
+
+.atri-bg-light {
+  background-image: url("/web/atri/bg-light.jpg");
+  opacity: 0.78;
+}
+
+.atri-bg-dark {
+  background-image: url("/web/atri/bg-dark.jpg");
+  background-position: 62% 24%;
+  opacity: 0;
+}
+
+.dark .atri-bg-light {
+  opacity: 0;
+}
+
+.dark .atri-bg-dark {
+  opacity: 0.68;
+}
+
+/* ==========================================================================
+   ATRI Hero Glass Banner (Summer Sea / Deep Sea Night)
+   ========================================================================== */
+.atri-hero {
+  position: relative;
+  min-height: 152px;
+  padding: 22px 26px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.atri-hero-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 56%;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0) 100%);
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s var(--ease-spring);
+}
+
+.hero-img-light {
+  background-image: url("/web/atri/banner-light.jpg");
+  background-position: 50% 66%;
+  opacity: 0.96;
+}
+
+.hero-img-dark {
+  background-image: url("/web/atri/banner-dark.jpg");
+  background-position: 56% 42%;
+  opacity: 0;
+}
+
+.dark .hero-img-light {
+  opacity: 0;
+}
+
+.dark .hero-img-dark {
+  opacity: 0.92;
+}
+
+.atri-hero:hover .hero-img {
+  transform: scale(1.045);
+}
+
+.atri-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 58%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.atri-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 4px 12px 4px 5px;
+  border-radius: 9999px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary);
+  box-shadow: 0 4px 12px -4px rgba(15, 143, 212, 0.22);
+}
+
+.hero-mini-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+}
+
+.atri-hero-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+.atri-hero-desc {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .atri-hero-content {
+    max-width: 100%;
+  }
+  .atri-hero-art {
+    width: 100%;
+    opacity: 0.28;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  }
+}
+
+.glass-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--glass-scrim);
+  transition: background 0.5s ease;
+}
+
+.glass-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  will-change: transform;
+  opacity: 0.92;
+  transition: background 0.6s ease;
+}
+
+.glass-orb-1 {
+  width: 58vw;
+  height: 58vw;
+  max-width: 760px;
+  max-height: 760px;
+  top: -18%;
+  left: -10%;
+  background: var(--orb-1);
+  animation: yatori-drift-1 26s ease-in-out infinite alternate;
+}
+
+.glass-orb-2 {
+  width: 52vw;
+  height: 52vw;
+  max-width: 700px;
+  max-height: 700px;
+  top: 10%;
+  right: -12%;
+  background: var(--orb-2);
+  animation: yatori-drift-2 31s ease-in-out infinite alternate;
+}
+
+.glass-orb-3 {
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -16%;
+  left: 18%;
+  background: var(--orb-3);
+  animation: yatori-drift-3 28s ease-in-out infinite alternate;
+}
+
+.glass-orb-4 {
+  width: 40vw;
+  height: 40vw;
+  max-width: 520px;
+  max-height: 520px;
+  bottom: 4%;
+  right: 12%;
+  background: var(--orb-4);
+  animation: yatori-drift-4 23s ease-in-out infinite alternate;
+}
+
+.glass-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes yatori-bg-breath {
+  0% { transform: scale(1.03) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(-1.2%, -1%, 0); }
+}
+@keyframes yatori-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+}
+@keyframes yatori-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1.06); }
+  100% { transform: translate3d(-9vw, 9vh, 0) scale(0.94); }
+}
+@keyframes yatori-drift-3 {
+  0% { transform: translate3d(0, 0, 0) scale(0.96); }
+  100% { transform: translate3d(7vw, -8vh, 0) scale(1.14); }
+}
+@keyframes yatori-drift-4 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-6vw, -7vh, 0) scale(1.10); }
 }
 
 @layer utilities {
@@ -135,31 +471,61 @@
   .page-container {
     @apply w-full px-4 sm:px-6;
   }
-  /* 统一的卡片悬浮阴影 */
+
+  /* 毛玻璃主表面 */
+  .glass-panel,
   .surface {
-    @apply rounded-xl border border-border/80 bg-card;
-    box-shadow:
-      0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent),
-      0 12px 32px -20px color-mix(in oklab, var(--foreground) 25%, transparent);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(185%);
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    @apply rounded-2xl;
+    transition:
+      background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.34s var(--ease-spring),
+      transform 0.34s var(--ease-spring);
+  }
+
+  .glass-panel-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
+  }
+
+  .glass-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px -16px rgba(12, 65, 108, 0.16);
+  }
+
+  .glass-hover:hover {
+    transform: translateY(-2.5px);
+    box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
   }
 }
 
 /* 滚动条（WebKit / Chromium） */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: color-mix(in oklab, var(--foreground) 18%, transparent);
-  border: 3px solid transparent;
+  background-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+  border: 2.5px solid transparent;
   border-radius: 9999px;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+  background-color: color-mix(in srgb, var(--foreground) 32%, transparent);
 }
 
 /* 任务运行中进度条上的流光效果 */

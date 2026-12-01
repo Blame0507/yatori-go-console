@@ -4,16 +4,18 @@ import { useState } from "react"
 import { ChevronLeft, ChevronRight, Menu } from "lucide-react"
 import { Sidebar } from "@/components/sidebar"
 import { Button } from "@/components/ui/button"
+import { useAppearance } from "@/components/appearance-provider"
 import { cn } from "@/lib/utils"
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
     const [mobileOpen, setMobileOpen] = useState(false)
     const [collapsed, setCollapsed] = useState(false)
+    const { settings } = useAppearance()
 
     return (
-        <div className="min-h-screen bg-background">
-            {/* 移动端顶栏：替代原来的悬浮菜单按钮，避免遮挡页面标题 */}
-            <div className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-border bg-card/90 px-4 backdrop-blur lg:hidden">
+        <div className="min-h-screen bg-transparent">
+            {/* 移动端毛玻璃顶栏 */}
+            <div className="glass-header sticky top-0 z-40 flex h-14 items-center gap-3 px-4 lg:hidden">
                 <Button
                     variant="ghost"
                     size="icon"
@@ -24,27 +26,30 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                     <Menu className="h-5 w-5" />
                 </Button>
                 <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
-                        Y
+                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-sky-400 to-cyan-600 text-sm font-bold text-white shadow-sm">
+                        <img
+                            src={settings.customIcon || "/web/atri/atri-icon.png"}
+                            alt="ATRI"
+                            className="h-full w-full object-cover"
+                        />
                     </div>
-                    <span className="text-sm font-semibold text-foreground">Yatori</span>
+                    <span className="text-sm font-semibold text-foreground">Yatori Studio</span>
                 </div>
-                <span className="ml-auto text-xs text-muted-foreground">刷课控制台</span>
+                <span className="ml-auto text-xs text-muted-foreground">{settings.subtitle || "高性能控制台 · ATRI"}</span>
             </div>
 
             <div className="flex min-h-[calc(100vh-3.5rem)] lg:min-h-screen">
                 <Sidebar mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} collapsed={collapsed} />
 
-                {/* 折叠按钮：固定在侧栏右侧的分界线上，不属于侧栏本身 */}
+                {/* 折叠按钮：固定在侧栏右侧的分界线上 */}
                 <button
                     type="button"
                     onClick={() => setCollapsed((value) => !value)}
                     aria-label={collapsed ? "展开侧边栏" : "收起侧边栏"}
                     className={cn(
-                        "fixed top-6 z-40 hidden h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full",
-                        "border border-border bg-card text-muted-foreground shadow-md",
-                        "transition-[left,color,border-color] duration-300 ease-out",
-                        "hover:border-primary/50 hover:text-primary lg:flex",
+                        "glass-panel-strong fixed top-6 z-40 hidden h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full",
+                        "text-muted-foreground transition-[left,color,border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                        "hover:scale-110 hover:border-primary/50 hover:text-primary lg:flex",
                         collapsed ? "left-[76px]" : "left-64",
                     )}
                 >

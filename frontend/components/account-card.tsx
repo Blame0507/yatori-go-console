@@ -60,8 +60,8 @@ export function AccountCard({ account, onClick, onEdit, onDelete }: AccountCardP
                     }
                 }}
                 className={cn(
-                    "group cursor-pointer gap-0 overflow-hidden py-0 transition-all duration-200",
-                    "hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg",
+                    "glass-hover group cursor-pointer gap-0 overflow-hidden py-0",
+                    "hover:border-primary/45",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 )}
             >
